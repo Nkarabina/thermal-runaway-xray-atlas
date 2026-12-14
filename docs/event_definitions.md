@@ -1,7 +1,5 @@
 # Olay tanımları
 
-**TASLAK – Nini onaylayacak**
-
 ## Gaz çıkışı (`gas_venting`)
 
 Gaz çıkışı, hücre içinde biriken gazın dışarı salınmasıdır.
