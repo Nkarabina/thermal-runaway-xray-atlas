@@ -8,6 +8,7 @@ Röntgende tahliye açıklığı yakınında dışarı doğru ilerleyen ani bir 
 ## Sargı çökmesi (`winding_collapse`)
 
 Sargı çökmesi, sarılı elektrot katmanlarının düzenini kaybederek içe doğru deformasyona uğramasıdır.
+Başlangıç, sargı düzeninin ilk görünür bozulduğu andır; deformasyon kademeliyse ilk görünür bükülme esas alınır. Çivi temasındaki yerel mekanik bükülme sayılmaz.
 Röntgende katman çizgileri merkeze doğru bükülür ve aralarındaki düzenli boşluklar daralır.
 
 ## Malzeme fışkırması (`ejection`)

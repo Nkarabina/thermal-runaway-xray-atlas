@@ -25,6 +25,8 @@ def load_labels(path, role):
         if event["labeler"] != role:
             raise ValueError(f"{path}: Beklenen etiketleyici {role}.")
         kind = event["type"]
+        if kind in data.get("event_visibility", {}):
+            raise ValueError(f"{path}: {kind} hem events hem event_visibility içinde.")
         if kind not in first or event["t_start_s"] < first[kind]["t_start_s"]:
             first[kind] = event
     return data, first
@@ -45,6 +47,22 @@ def compare(astra, human, tolerance):
             row["tol_ms"] = tolerance
             row["within_tol"] = abs(delta) <= tolerance if delta is not None else None
         yield row
+
+
+def display_row(row, columns):
+    # Sayısal CSV alanlarını boş tut, durumları konsolda Türkçe göster.
+    labels = {"not_observed": "görülmedi", "out_of_view": "kadraj dışı"}
+    cells = dict(row)
+    reasons = set()
+    for role in ("astra", "human"):
+        state = row.get(f"{role}_visibility")
+        if state:
+            cells[role] = labels[state]
+            reasons.add(state)
+    if reasons:
+        reason = "out_of_view" if "out_of_view" in reasons else "not_observed"
+        cells["delta_ms"] = cells["delta_frames"] = labels[reason]
+    return [str(cells[key]) if cells[key] is not None else "—" for key in columns]
 
 
 def main():
@@ -81,16 +99,19 @@ def main():
         for role, data in (("astra", a), ("human", h))
         for key in ("license", "attribution")
     }
+    visibility = {role: data.get("event_visibility", {})
+                  for role, data in (("astra", a), ("human", h))}
     for row in rows:
         row.update(sources)
+        if any(visibility.values()):
+            for role, states in visibility.items():
+                row[f"{role}_visibility"] = states.get(row["type"])
     with output.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
-    table = [columns] + [
-        [str(row[k]) if row[k] is not None else "—" for k in columns] for row in rows
-    ]
+    table = [columns] + [display_row(row, columns) for row in rows]
     widths = [max(map(len, col)) for col in zip(*table)]
     for line in table:
         print("  ".join(value.ljust(width) for value, width in zip(line, widths)).rstrip())

@@ -19,6 +19,12 @@
     "cell_type": {"enum": ["18650", "21700", "D_cell", "solid_state", "other"]},
     "cell_chemistry": {"type": "string", "minLength": 1},
     "trigger_method": {"type": "string", "minLength": 1, "examples": ["nail", "heater", "ISC", "other"]},
+    "event_visibility": {
+      "type": "object",
+      "description": "Yalnızca events dizisinde yer almayan türler için gözlem durumu. Eksik anahtar, durumun belirtilmediği anlamına gelir.",
+      "propertyNames": {"$ref": "#/properties/events/items/properties/type"},
+      "additionalProperties": {"enum": ["not_observed", "out_of_view"]}
+    },
     "events": {
       "type": "array",
       "items": {
