@@ -1,10 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Termal kaçak testinin olay etiketleri",
+  "title": "Termal kaçak testinin olay etiketleri v1.1",
   "type": "object",
   "additionalProperties": false,
   "required": ["test_id", "cell_type", "cell_chemistry", "trigger_method", "events", "source"],
+  "if": {"required": ["schema_version"]},
+  "then": {
+    "required": ["video_fps", "video_url"],
+    "properties": {
+      "events": {"items": {"required": ["frame_start", "frame_end", "labeler_version"]}}
+    }
+  },
   "properties": {
+    "schema_version": {"const": "1.1"},
+    "video_fps": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "video_url": {"type": "string", "format": "uri", "minLength": 1},
     "test_id": {"type": "string", "minLength": 1},
     "cell_type": {"enum": ["18650", "21700", "D_cell", "solid_state", "other"]},
     "cell_chemistry": {"type": "string", "minLength": 1},
@@ -19,6 +29,9 @@
           "type": {"enum": ["gas_venting", "winding_collapse", "ejection", "casing_rupture"]},
           "t_start_s": {"type": "number"},
           "t_end_s": {"type": ["number", "null"]},
+          "frame_start": {"type": ["integer", "null"], "minimum": 0},
+          "frame_end": {"type": ["integer", "null"], "minimum": 0},
+          "labeler_version": {"type": "string", "minLength": 1},
           "confidence": {"type": "number", "minimum": 0, "maximum": 1},
           "labeler": {"enum": ["astra", "human"]},
           "note": {"type": "string"}
