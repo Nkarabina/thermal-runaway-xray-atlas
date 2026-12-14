@@ -109,3 +109,64 @@ def test_reject_mismatch(tmp_path, monkeypatch, field, value):
         main()
     assert error.value.code == 2
     assert not (tmp_path / "data/labels/compare_DEMO.csv").exists()
+
+
+@pytest.mark.parametrize("visibility", [
+    {"unknown_event": "out_of_view"},
+    {"ejection": "unknown_status"},
+    {"ejection": None},
+    ["not_observed"],
+])
+def test_invalid_visibility(visibility):
+    data = labels("human")
+    data["event_visibility"] = visibility
+    with pytest.raises(ValidationError):
+        VALIDATOR.validate(data)
+
+
+def test_visibility_conflict(tmp_path):
+    from pipeline.compare_labels import load_labels
+
+    data = labels("human")
+    data["event_visibility"] = {"gas_venting": "not_observed"}
+    path = tmp_path / "conflict.json"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="gas_venting"):
+        load_labels(path, "human")
+
+
+def test_visibility_output(tmp_path, monkeypatch, capsys):
+    from pipeline.compare_labels import main
+
+    a, h = labels("astra"), labels("human")
+    a["event_visibility"] = {"ejection": "out_of_view"}
+    h["events"].append(dict(h["events"][0], type="ejection"))
+    h["event_visibility"] = {"winding_collapse": "not_observed"}
+    monkeypatch.chdir(tmp_path)
+    for name, data in (("a.json", a), ("h.json", h)):
+        (tmp_path / name).write_text(json.dumps(data))
+    monkeypatch.setattr(sys, "argv", ["compare_labels", "a.json", "h.json", "--tol-ms", "50"])
+    main()
+    lines = capsys.readouterr().out.splitlines()
+    assert any(line.startswith("ejection") and "kadraj dışı" in line for line in lines)
+    assert any(line.startswith("winding_collapse") and "görülmedi" in line for line in lines)
+    assert any(line.startswith("casing_rupture") and "—" in line for line in lines)
+    with (tmp_path / "data/labels/compare_DEMO.csv").open(encoding="utf-8") as stream:
+        gas, winding, eject, casing = csv.DictReader(stream)
+    assert gas["delta_ms"] == "0" and gas["within_tol"] == "True"
+    assert winding["human_visibility"] == "not_observed"
+    assert eject["astra_visibility"] == "out_of_view" and eject["human"] == "True"
+    assert casing["astra_visibility"] == casing["human_visibility"] == ""
+    for row in (winding, eject, casing):
+        assert row["delta_ms"] == row["delta_frames"] == row["within_tol"] == ""
+
+
+@pytest.mark.parametrize("ms,expected", [(-51, False), (-50, True), (50, True), (51, False)])
+def test_pilot_tolerance(ms, expected):
+    from decimal import Decimal
+    from pipeline.compare_labels import compare
+
+    a = {"gas_venting": {"t_start_s": Decimal(1) + Decimal(ms) / 1000}}
+    h = {"gas_venting": {"t_start_s": 1}}
+    row = next(r for r in compare(a, h, 50) if r["type"] == "gas_venting")
+    assert row["within_tol"] is expected

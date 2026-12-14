@@ -17,3 +17,9 @@ HTML5 ve CSS Grid kullanıyoruz. GitHub Pages, web/ içeriğini derleme veya pak
 Manifestteki 12 testin tamamı YouTube bağlantısı içeriyor. Astra'ya yalnızca kaynak bağlantılarını vereceğiz. Bağlantılar üzerinden görüntü erişimi ve kare düzeyinde analiz henüz doğrulanmadı. YouTube'dan video indirmiyoruz. Web atlasında gömme adresini `youtube_id` alanından üreteceğiz.
 
 - [ ] TODO: NLR'den 12 test için resmî doğrudan video indirme bağlantılarını ve yerel analiz için kullanım koşullarını iste. Video sahipliğini ve lisansını doğrula.
+
+## 2026-12-14 — Olay başlangıçlarında ±50 ms tolerans
+
+Aynı testte ve aynı zaman referansında iki etiketleyicinin de gözlediği her türün ilk başlangıcını karşılaştırıyoruz. Astra − insan farkı −50 ms ile +50 ms arasındaysa (sınırlar dahil) sonuç tolerans içindedir. Pilotun zaman referansı videodaki deney sayacıdır. Bu ölçüt yalnızca zaman uyumunu değerlendirir.
+
+Karşılaştırma komutunda `--tol-ms 50` kullanılır. Parametre verilmezse tolerans değerlendirilmez. `not_observed` (görülmedi), `out_of_view` (kadraj dışı) ve etiketi eksik olaylar için fark veya tolerans sonucu hesaplanmaz.

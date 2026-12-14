@@ -6,6 +6,10 @@
   "trigger_method": "nail",
   "video_url": "https://youtu.be/gdcqX7ivU9M",
   "video_fps": null,
+  "event_visibility": {
+    "gas_venting": "out_of_view",
+    "ejection": "out_of_view"
+  },
   "events": [
     {
       "type": "winding_collapse",
