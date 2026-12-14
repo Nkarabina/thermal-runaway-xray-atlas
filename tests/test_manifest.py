@@ -15,7 +15,7 @@ def manifest():
         assert reader.fieldnames == [
             "test_id", "cell_type", "cell_model", "chemistry", "trigger_method",
             "video_url", "total_heat_kJ", "mass_loss_g", "ejected_mass_g",
-            "source_sheet", "source_row",
+            "source_sheet", "source_row", "video_host", "youtube_id",
         ]
         return list(reader)
 
@@ -32,7 +32,10 @@ def test_coverage(manifest):
 def test_video_links(manifest):
     urls = {r["video_url"] for r in manifest}
     assert len(urls) == 12
-    assert all(re.fullmatch(r"https://youtu\.be/[A-Za-z0-9_-]{11}", url) for url in urls)
+    for row in manifest:
+        assert row["video_host"] == "youtube"
+        assert re.fullmatch(r"[A-Za-z0-9_-]{11}", row["youtube_id"])
+        assert row["video_url"] == f"https://youtu.be/{row['youtube_id']}"
 
 
 def test_sources_and_measurements(manifest):
