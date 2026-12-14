@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "test_id": "DLS19_Dec_Run024",
+  "cell_type": "21700",
+  "cell_chemistry": "unknown",
+  "trigger_method": "heater",
+  "video_fps": null,
+  "video_url": "https://youtu.be/wIVaeLP_4Vg",
+  "events": [
+    {
+      "type": "gas_venting",
+      "t_start_s": 0.77,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.5,
+      "labeler": "human",
+      "labeler_version": "nini-v1",
+      "note": "0.77 sn'de gaz çıkışı olduğunu düşünüyorum."
+    },
+    {
+      "type": "winding_collapse",
+      "t_start_s": 0.95,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.6,
+      "labeler": "human",
+      "labeler_version": "nini-v1",
+      "note": "0.95 sn'de sargılar çözülmeye başlıyor."
+    },
+    {
+      "type": "ejection",
+      "t_start_s": 1.16,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.5,
+      "labeler": "human",
+      "labeler_version": "nini-v1",
+      "note": "1.16 sn'de sargılar ortadan kopup yukarı doğru ilerliyor."
+    }
+  ],
+  "source": {
+    "video_url": "https://youtu.be/wIVaeLP_4Vg",
+    "thermal_url": "https://www.nlr.gov/transportation/battery-failure",
+    "license": "DATA_LICENSE.md — Video lisansı henüz doğrulanmadı.",
+    "attribution": "DOE/NREL/ALLIANCE ve NASA, Battery Failure Databank. Finegan ve ark., Journal of Power Sources 597, 234106 (2024)."
+  }
+}

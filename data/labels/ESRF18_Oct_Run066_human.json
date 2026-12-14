@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "test_id": "ESRF18_Oct_Run066",
+  "cell_type": "18650",
+  "cell_chemistry": "unknown",
+  "trigger_method": "nail",
+  "video_fps": null,
+  "video_url": "https://youtu.be/gdcqX7ivU9M",
+  "events": [
+    {
+      "type": "winding_collapse",
+      "t_start_s": 0.80,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.6,
+      "labeler": "human",
+      "labeler_version": "nini-v1",
+      "note": "0.80 sn'de sargı çökmesi başlıyor, 1.06 sn'de sargılar parçalanmaya başlıyor."
+    },
+    {
+      "type": "ejection",
+      "t_start_s": 1.79,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.4,
+      "labeler": "human",
+      "labeler_version": "nini-v1",
+      "note": "İç kısım tamamen kopup yukarı dönüyor; fışkırma olabilir, emin değilim."
+    },
+    {
+      "type": "gas_venting",
+      "t_start_s": 1.80,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.3,
+      "labeler": "human",
+      "labeler_version": "nini-v1",
+      "note": "Dağılan bulut gaz çıkışı ya da sargı kopmasından gelen toz partikülleri olabilir."
+    }
+  ],
+  "source": {
+    "video_url": "https://youtu.be/gdcqX7ivU9M",
+    "thermal_url": "https://www.nlr.gov/transportation/battery-failure",
+    "license": "DATA_LICENSE.md — Video lisansı henüz doğrulanmadı.",
+    "attribution": "DOE/NREL/ALLIANCE ve NASA, Battery Failure Databank. Finegan ve ark., Journal of Power Sources 597, 234106 (2024)."
+  }
+}
