@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.1",
+  "test_id": "ESRF18_Oct_Run066",
+  "cell_type": "18650",
+  "cell_chemistry": "unknown",
+  "trigger_method": "nail",
+  "video_url": "https://youtu.be/gdcqX7ivU9M",
+  "video_fps": null,
+  "events": [
+    {
+      "type": "winding_collapse",
+      "t_start_s": 1.787,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.85,
+      "labeler": "astra",
+      "labeler_version": "gpt-6.3-astra",
+      "note": "Deney sayacı 1,787000 saniyeyi gösterirken çivinin temas bölgesi dışındaki sargılar merkeze doğru hızla bükülerek düzenini kaybediyor ancak geçişteki bulanıklık başlangıç kesinliğini sınırlıyor."
+    }
+  ],
+  "source": {
+    "video_url": "https://youtu.be/gdcqX7ivU9M",
+    "thermal_url": "https://www.nlr.gov/transportation/battery-failure",
+    "license": "TODO",
+    "attribution": "DOE/NREL/ALLIANCE ve NASA, Battery Failure Databank. Finegan ve ark., Journal of Power Sources 597, 234106 (2024)."
+  }
+}

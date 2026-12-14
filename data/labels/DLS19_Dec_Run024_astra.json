@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "test_id": "DLS19_Dec_Run024",
+  "cell_type": "21700",
+  "cell_chemistry": "unknown",
+  "trigger_method": "heater",
+  "video_url": "https://youtu.be/wIVaeLP_4Vg",
+  "video_fps": null,
+  "events": [
+    {
+      "type": "gas_venting",
+      "t_start_s": 0.7720,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.70,
+      "labeler": "astra",
+      "labeler_version": "gpt-6.3-astra",
+      "note": "Üst kapağın hızla yükselmesiyle birlikte tahliye çevresinde ani kontrast değişimi görülüyor, ancak gaz akışı doğrudan ayırt edilemiyor."
+    },
+    {
+      "type": "winding_collapse",
+      "t_start_s": 0.9096,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.72,
+      "labeler": "astra",
+      "labeler_version": "gpt-6.3-astra",
+      "note": "Sol üst sargı katmanlarında merkeze doğru bükülme ve düzenli aralıkların bozulması belirginleşiyor, ancak deformasyonun kademeli ilerlemesi başlangıç anını belirsizleştiriyor."
+    },
+    {
+      "type": "ejection",
+      "t_start_s": 1.1733,
+      "t_end_s": null,
+      "frame_start": null,
+      "frame_end": null,
+      "confidence": 0.40,
+      "labeler": "astra",
+      "labeler_version": "gpt-6.3-astra",
+      "note": "Hücre içeriğinin üst kapağa doğru hızla hareket ettiği görülüyor, ancak malzemenin hücre sınırını geçerek dışarı çıktığı kesin olarak doğrulanamıyor."
+    }
+  ],
+  "source": {
+    "video_url": "https://youtu.be/wIVaeLP_4Vg",
+    "thermal_url": "https://www.nlr.gov/transportation/battery-failure",
+    "license": "TODO",
+    "attribution": "DOE/NREL/ALLIANCE ve NASA, Battery Failure Databank. Finegan ve ark., Journal of Power Sources 597, 234106 (2024)."
+  }
+}
