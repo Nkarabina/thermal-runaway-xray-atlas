@@ -1,13 +1,13 @@
-test_id,cell_type,cell_model,chemistry,trigger_method,video_url,total_heat_kJ,mass_loss_g,ejected_mass_g,source_sheet,source_row
-ESRF18_Oct_Run066,18650,Soteria 18650 (Control),,nail,https://youtu.be/gdcqX7ivU9M,44.54502387941379,30.8551,20.0800,Battery Failure Databank,345
-ESRF18_Oct_Run013,18650,Soteria 18650 (Control),,heater,https://youtu.be/7pJ9MwvAiXI,37.580534662904356,22.6245,15.3550,Battery Failure Databank,339
-ESRF18_Oct_Run022,18650,Soteria 18650 (Control),,ISC,https://youtu.be/c8u_HjQ-qqM,40.19592307879277,12.7195,6.2180,Battery Failure Databank,336
-ESRF18_Oct_Run014,18650,Soteria 18650 (Control),,heater,https://youtu.be/LAIG__01Zfo,44.27136893523685,28.2662,16.8244,Battery Failure Databank,340
-DLS19_Dec_Run046,21700,KULR 21700-K500,,nail,https://youtu.be/XUktHBnE-vk,91.3818813491045,38.2960,15.9000,Battery Failure Databank,47
-DLS19_Dec_Run024,21700,KULR 21700-K500,,heater,https://youtu.be/wIVaeLP_4Vg,86.307613139705,39.7702,17.7000,Battery Failure Databank,38
-DLS19_Dec_Run010,21700,KULR 21700-K500,,ISC,https://youtu.be/QhPnEx0UycE,83.232880947385,33.5000,12.0000,Battery Failure Databank,24
-DLS19_Dec_Run012,21700,KULR 21700-K500,,ISC,https://youtu.be/S6Sv2Xa-7MQ,96.2135017304554,41.4000,26.0000,Battery Failure Databank,25
-DLS19_Dec_Run047,D_cell,Saft D-Cell-VES16,,nail,https://youtu.be/Zv8AwpEBnfY,80.49398880456609,35.9820,6.6000,Battery Failure Databank,251
-DLS19_Dec_Run021,D_cell,Saft D-Cell-VES16,,heater,https://youtu.be/DdNrlfU6QbM,72.25321613346716,38.5000,10.7000,Battery Failure Databank,244
-DLS19_Dec_Run009,D_cell,Saft D-Cell-VES16,,ISC,https://youtu.be/Pmkl5E3Kv5A,78.04863738182232,38.2000,5.5000,Battery Failure Databank,234
-DLS19_Dec_Run049,D_cell,Saft D-Cell-VES16,,nail,https://youtu.be/hsOKT67YObk,94.80959147703769,39.2010,9.2000,Battery Failure Databank,252
+test_id,cell_type,cell_model,chemistry,trigger_method,video_url,total_heat_kJ,mass_loss_g,ejected_mass_g,source_sheet,source_row,video_host,youtube_id
+ESRF18_Oct_Run066,18650,Soteria 18650 (Control),,nail,https://youtu.be/gdcqX7ivU9M,44.54502387941379,30.8551,20.0800,Battery Failure Databank,345,youtube,gdcqX7ivU9M
+ESRF18_Oct_Run013,18650,Soteria 18650 (Control),,heater,https://youtu.be/7pJ9MwvAiXI,37.580534662904356,22.6245,15.3550,Battery Failure Databank,339,youtube,7pJ9MwvAiXI
+ESRF18_Oct_Run022,18650,Soteria 18650 (Control),,ISC,https://youtu.be/c8u_HjQ-qqM,40.19592307879277,12.7195,6.2180,Battery Failure Databank,336,youtube,c8u_HjQ-qqM
+ESRF18_Oct_Run014,18650,Soteria 18650 (Control),,heater,https://youtu.be/LAIG__01Zfo,44.27136893523685,28.2662,16.8244,Battery Failure Databank,340,youtube,LAIG__01Zfo
+DLS19_Dec_Run046,21700,KULR 21700-K500,,nail,https://youtu.be/XUktHBnE-vk,91.3818813491045,38.2960,15.9000,Battery Failure Databank,47,youtube,XUktHBnE-vk
+DLS19_Dec_Run024,21700,KULR 21700-K500,,heater,https://youtu.be/wIVaeLP_4Vg,86.307613139705,39.7702,17.7000,Battery Failure Databank,38,youtube,wIVaeLP_4Vg
+DLS19_Dec_Run010,21700,KULR 21700-K500,,ISC,https://youtu.be/QhPnEx0UycE,83.232880947385,33.5000,12.0000,Battery Failure Databank,24,youtube,QhPnEx0UycE
+DLS19_Dec_Run012,21700,KULR 21700-K500,,ISC,https://youtu.be/S6Sv2Xa-7MQ,96.2135017304554,41.4000,26.0000,Battery Failure Databank,25,youtube,S6Sv2Xa-7MQ
+DLS19_Dec_Run047,D_cell,Saft D-Cell-VES16,,nail,https://youtu.be/Zv8AwpEBnfY,80.49398880456609,35.9820,6.6000,Battery Failure Databank,251,youtube,Zv8AwpEBnfY
+DLS19_Dec_Run021,D_cell,Saft D-Cell-VES16,,heater,https://youtu.be/DdNrlfU6QbM,72.25321613346716,38.5000,10.7000,Battery Failure Databank,244,youtube,DdNrlfU6QbM
+DLS19_Dec_Run009,D_cell,Saft D-Cell-VES16,,ISC,https://youtu.be/Pmkl5E3Kv5A,78.04863738182232,38.2000,5.5000,Battery Failure Databank,234,youtube,Pmkl5E3Kv5A
+DLS19_Dec_Run049,D_cell,Saft D-Cell-VES16,,nail,https://youtu.be/hsOKT67YObk,94.80959147703769,39.2010,9.2000,Battery Failure Databank,252,youtube,hsOKT67YObk

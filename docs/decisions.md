@@ -11,3 +11,9 @@ HTML5 ve CSS Grid kullanıyoruz. GitHub Pages, web/ içeriğini derleme veya pak
 ## 2026-12-14 — Hatalı video bağlantısı
 
 Şubat 2024 dosyasında Battery Failure Databank!B186 hücresindeki DLS18_Feb_Run024 bağlantısı `fhttps://` ile başlıyor. Kaynak adresi değiştirmeden bu kaydı envanter ve seçim dışında tutuyoruz. Kaynakta bağlantı düzeltilirse kayıt tekrar değerlendirilir.
+
+## 2026-12-14 — Video erişimi
+
+Manifestteki 12 testin tamamı YouTube bağlantısı içeriyor. Astra'ya yalnızca kaynak bağlantılarını vereceğiz. Bağlantılar üzerinden görüntü erişimi ve kare düzeyinde analiz henüz doğrulanmadı. YouTube'dan video indirmiyoruz. Web atlasında gömme adresini `youtube_id` alanından üreteceğiz.
+
+- [ ] TODO: NLR'den 12 test için resmî doğrudan video indirme bağlantılarını ve yerel analiz için kullanım koşullarını iste. Video sahipliğini ve lisansını doğrula.
